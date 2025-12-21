@@ -1,0 +1,33 @@
+services:
+  # 1. Database
+  mongo-db:
+    image: mongo:latest
+    container_name: mi-db-container
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db 
+
+  # 2. Backend (Node/Express)
+  backend:
+    build: ./backend
+    container_name: mi-back-container
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=mongo-db 
+    depends_on:
+      - mongo-db
+
+  # 3. Frontend
+  frontend:
+    build: ./frontend
+    container_name: mi-front-container
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+
+volumes:
+  mongo-data:
